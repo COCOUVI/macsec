@@ -3,7 +3,7 @@
             <div class="grid md:grid-cols-4 gap-8">
                 <!-- Logo & About -->
                 <div>
-                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                    <a href="{{ route('accueil') }}" class="flex items-center space-x-2 mb-4">
                         <span class="text-2xl font-bold font-inter">MACSEC</span>
                         <span class="text-secondary">Consulting</span>
                     </a>
@@ -24,11 +24,11 @@
                 <div>
                     <h3 class="text-lg font-bold font-inter mb-4">Liens Rapides</h3>
                     <ul class="space-y-2">
-                        <li><a href="index.html" class="text-gray-400 hover:text-secondary transition">Accueil</a></li>
-                        <li><a href="about.html" class="text-gray-400 hover:text-secondary transition">À propos</a></li>
-                        <li><a href="services.html" class="text-gray-400 hover:text-secondary transition">Services</a></li>
-                        <li><a href="formations.html" class="text-gray-400 hover:text-secondary transition">Formations</a></li>
-                        <li><a href="contact.html" class="text-gray-400 hover:text-secondary transition">Contact</a></li>
+                        <li><a href="{{ route('accueil') }}" class="text-gray-400 hover:text-secondary transition">Accueil</a></li>
+                        <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-secondary transition">À propos</a></li>
+                        <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-secondary transition">Services</a></li>
+                        <li><a href="{{ route('formations') }}" class="text-gray-400 hover:text-secondary transition">Formations</a></li>
+                        <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-secondary transition">Contact</a></li>
                     </ul>
                 </div>
                 
@@ -36,10 +36,10 @@
                 <div>
                     <h3 class="text-lg font-bold font-inter mb-4">Services</h3>
                     <ul class="space-y-2">
-                        <li><a href="services.html#appui" class="text-gray-400 hover:text-secondary transition">Appui Conseil</a></li>
-                        <li><a href="services.html#evaluations" class="text-gray-400 hover:text-secondary transition">Évaluations</a></li>
-                        <li><a href="formations.html" class="text-gray-400 hover:text-secondary transition">Formations</a></li>
-                        <li><a href="services.html#commerce" class="text-gray-400 hover:text-secondary transition">Commerce Général</a></li>
+                        <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-secondary transition">Appui Conseil</a></li>
+                        <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-secondary transition">Évaluations</a></li>
+                        <li><a href="{{ route('formations') }}" class="text-gray-400 hover:text-secondary transition">Formations</a></li>
+                        <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-secondary transition">Commerce Général</a></li>
                     </ul>
                 </div>
                 

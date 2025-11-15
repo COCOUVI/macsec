@@ -1,14 +1,14 @@
 <!-- Navigation -->
     <nav class="bg- text-primary shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="index.html" class="flex items-center space-x-2">
+            <a href="{{ route('accueil') }}" class="flex items-center space-x-2">
                 <img class="img-fluid" src="{{ asset('assets/img/logo.png') }}" style="height: 100px; width:150px">
                 <span class="text-2xl font-bold font-inter">MACSEC</span>
                 <span class="text-secondary">CONSULTING</span>
             </a>
             
             <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-8">
+            <div class="text-xl hidden md:flex space-x-8">
                 <a href="{{ route('accueil') }}" class="hover:text-secondary transition">Accueil</a>
                 <a href="{{ route('about') }}" class="hover:text-secondary transition">À propos</a>
                 <a href="{{ route('services') }}" class="hover:text-secondary transition">Services</a>

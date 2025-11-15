@@ -25,7 +25,9 @@
                         Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.
                     </p>
                     
-                    <form id="contact-form" class="space-y-6">
+                    <form action="{{ route('contact.send') }}" method="POST" id="contact-form" class="space-y-6">
+                        @csrf
+                        
                         <div>
                             <label for="name" class="block text-gray-700 font-medium mb-2">Nom complet *</label>
                             <input 
@@ -33,9 +35,13 @@
                                 id="name" 
                                 name="name" 
                                 required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                value="{{ old('name') }}"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('name') border-red-500 @enderror"
                                 placeholder="Votre nom"
                             >
+                            @error('name')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                         
                         <div>
@@ -45,9 +51,13 @@
                                 id="email" 
                                 name="email" 
                                 required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                value="{{ old('email') }}"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('email') border-red-500 @enderror"
                                 placeholder="votre@email.com"
                             >
+                            @error('email')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                         
                         <div>
@@ -56,9 +66,13 @@
                                 type="tel" 
                                 id="phone" 
                                 name="phone"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                value="{{ old('phone') }}"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('phone') border-red-500 @enderror"
                                 placeholder="+227 XX XX XX XX"
                             >
+                            @error('phone')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                         
                         <div>
@@ -67,16 +81,19 @@
                                 id="subject" 
                                 name="subject" 
                                 required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary @error('subject') border-red-500 @enderror"
                             >
                                 <option value="">Sélectionnez un sujet</option>
-                                <option value="appui-conseil">Appui Conseil</option>
-                                <option value="evaluation">Évaluation de projet</option>
-                                <option value="formation">Formation</option>
-                                <option value="diro">DIRO</option>
-                                <option value="commerce">Commerce Général</option>
-                                <option value="autre">Autre demande</option>
+                                <option value="appui-conseil" {{ old('subject') == 'appui-conseil' ? 'selected' : '' }}>Appui Conseil</option>
+                                <option value="evaluation" {{ old('subject') == 'evaluation' ? 'selected' : '' }}>Évaluation de projet</option>
+                                <option value="formation" {{ old('subject') == 'formation' ? 'selected' : '' }}>Formation</option>
+                                <option value="diro" {{ old('subject') == 'diro' ? 'selected' : '' }}>DIRO</option>
+                                <option value="commerce" {{ old('subject') == 'commerce' ? 'selected' : '' }}>Commerce Général</option>
+                                <option value="autre" {{ old('subject') == 'autre' ? 'selected' : '' }}>Autre demande</option>
                             </select>
+                            @error('subject')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                         
                         <div>
@@ -86,9 +103,12 @@
                                 name="message" 
                                 rows="6" 
                                 required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none @error('message') border-red-500 @enderror"
                                 placeholder="Décrivez votre projet ou votre demande..."
-                            ></textarea>
+                            >{{ old('message') }}</textarea>
+                            @error('message')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
                         </div>
                         
                         <button 
@@ -98,9 +118,23 @@
                             <i data-feather="send" class="w-5 h-5 mr-2"></i>
                             Envoyer le message
                         </button>
-                        
-                        <div id="form-message" class="hidden mt-4 p-4 rounded-lg"></div>
                     </form>
+
+                    <!-- Success Message -->
+                    @if(session('success'))
+                        <div class="mt-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg flex items-center" role="alert">
+                            <i data-feather="check-circle" class="w-5 h-5 mr-2"></i>
+                            <span>{{ session('success') }}</span>
+                        </div>
+                    @endif
+
+                    <!-- Error Message -->
+                    @if(session('error'))
+                        <div class="mt-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg flex items-center" role="alert">
+                            <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i>
+                            <span>{{ session('error') }}</span>
+                        </div>
+                    @endif
                 </div>
                 
                 <!-- Contact Info -->
@@ -130,8 +164,11 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-lg mb-2">Téléphone</h3>
-                                <a href="tel:+22794790189" class="text-secondary hover:underline text-lg">
+                                <a href="tel:+22794790189" class="text-secondary hover:underline text-lg block mb-1">
                                     +227 94 79 01 89
+                                </a>
+                                <a href="tel:+22787474284" class="text-secondary hover:underline text-lg">
+                                    +227 87 47 42 84
                                 </a>
                             </div>
                         </div>
@@ -191,7 +228,7 @@
                 Notre Localisation
             </h2>
             <div class="bg-white p-4 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
-                <!-- OpenStreetMap Embed - Niamey coordinates -->
+                <!-- Coordonnées exactes du document: 13°32'47.20"N 2°1'39.30"E -->
                 <iframe 
                     width="100%" 
                     height="450" 
@@ -199,11 +236,11 @@
                     scrolling="no" 
                     marginheight="0" 
                     marginwidth="0" 
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=2.0792%2C13.4869%2C2.1792%2C13.5369&layer=mapnik&marker=13.5119%2C2.1254"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=2.0109%2C13.5353%2C2.0359%2C13.5520&layer=mapnik&marker=13.5464722%2C2.0275833"
                     style="border: 1px solid #ccc; border-radius: 8px;"
                 ></iframe>
                 <small class="block text-center mt-2">
-                    <a href="https://www.openstreetmap.org/?mlat=13.5119&mlon=2.1254#map=13/13.5119/2.1254" target="_blank" class="text-primary hover:text-secondary">
+                    <a href="https://www.openstreetmap.org/?mlat=13.5465&mlon=2.0276#map=16/13.5465/2.0276" target="_blank" class="text-primary hover:text-secondary">
                         Voir sur une carte plus grande
                     </a>
                 </small>
